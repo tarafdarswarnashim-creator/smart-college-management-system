@@ -528,3 +528,18 @@ if __name__ == "__main__":
     server = ThreadingHTTPServer(("0.0.0.0", port), CollegeHandler)
     logging.info("Smart College listening on port %s", port)
     server.serve_forever()
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('admin','student','teacher') NOT NULL,
+    student_id INT NULL,
+    teacher_id INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (student_id)
+        REFERENCES students(id) ON DELETE CASCADE,
+
+    FOREIGN KEY (teacher_id)
+        REFERENCES teachers(id) ON DELETE CASCADE
+);
