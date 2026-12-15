@@ -215,3 +215,151 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 520px) {
   .topbar-actions { gap: 8px; }.date-chip { display: none; }.topbar-user { display: none; }.topbar { padding: 0 12px; }.page-heading { align-items: flex-start; gap: 12px; flex-direction: column; }.heading-actions { width: 100%; }.heading-actions .button { flex: 1; justify-content: center; }.welcome-banner { padding: 16px; min-height: 105px; }.welcome-copy h2 { font-size: 16px; }.welcome-illustration { transform: scale(.75); transform-origin: right center; margin-right: -3%; }.welcome-banner:after { right: 40px; }.stats-grid { gap: 8px; }.stat-card { min-height: 101px; }.stat-value { font-size: 21px; }.attendance-chart-area { gap: 15px; padding-left: 14px; padding-right: 14px; }.attendance-ring { width: 105px; height: 105px; flex-basis: 105px; }.ring-content strong { font-size: 20px; }.table-toolbar { align-items: flex-start; }.table-search { width: 170px; }.modal-grid { grid-template-columns: 1fr; }.page-content { padding-left: 12px; padding-right: 12px; }.login-panel { padding: 20px; }
 }
+
+/* ==================================
+   SMART COLLEGE ADVANCED THEME
+================================== */
+
+:root {
+    color-scheme: light;
+    --page-bg: #f4f7fc;
+    --card-bg: #ffffff;
+    --sidebar-bg: #ffffff;
+    --text-main: #17233c;
+    --text-muted: #718096;
+    --border-color: #e5eaf2;
+    --primary: #5267e8;
+    --primary-hover: #4053cf;
+    --input-bg: #f8faff;
+    --shadow: 0 8px 28px rgba(30, 50, 90, 0.07);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #101827;
+    --card-bg: #1b2638;
+    --sidebar-bg: #151f30;
+    --text-main: #edf2ff;
+    --text-muted: #a1aec3;
+    --border-color: #2e3b50;
+    --primary: #8495ff;
+    --primary-hover: #9eacff;
+    --input-bg: #202d41;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* Main backgrounds and text */
+
+body,
+.app-shell,
+.main-content,
+.page-content {
+    background: var(--page-bg);
+    color: var(--text-main);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Sidebar and cards */
+
+.sidebar,
+.card,
+.stat-card,
+.dashboard-card,
+.modal,
+.login-panel {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Text */
+
+h1, h2, h3, h4, strong, label {
+    color: var(--text-main);
+}
+
+p, small, .nav-label {
+    color: var(--text-muted);
+}
+
+/* Inputs */
+
+input, select, textarea {
+    background: var(--input-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Theme button */
+
+.theme-toggle {
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Navigation */
+
+.nav-item {
+    transition: 0.2s ease;
+}
+
+.nav-item:hover {
+    background: var(--input-bg);
+    border-radius: 10px;
+}
+
+/* Modern cards */
+
+.card,
+.stat-card,
+.dashboard-card {
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* Buttons */
+
+.button-primary {
+    background: var(--primary);
+    transition: 0.2s ease;
+}
+
+.button-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Tables */
+
+table {
+    color: var(--text-main);
+}
+
+th, td {
+    border-color: var(--border-color);
+}
+
+/* Smooth theme transition */
+
+button, input, select, textarea, a {
+    transition: background 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease;
+}
