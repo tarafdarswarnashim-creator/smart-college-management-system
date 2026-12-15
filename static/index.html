@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b33">
+    <meta name="description" content="A smarter, more connected campus. Manage students, faculty, courses, attendance and fees from one place.">
+    <title>Smart College — Campus Overview</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main id="login-screen" class="login-screen">
+      <section class="login-art">
+        <div class="brand brand-light"><span class="brand-mark">S</span><span>smart<span class="brand-thin">college</span></span></div>
+        <div class="login-message">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CAMPUS, CONNECTED</div>
+          <h1>Make room<br>for <em>what's next.</em></h1>
+          <p>One thoughtful space for the people and possibilities that make your college exceptional.</p>
+        </div>
+        <div class="login-art-bottom"><span>LEARN. CONNECT. THRIVE.</span><span>01 — 05</span></div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div>
+      </section>
+      <section class="login-panel">
+        <div class="login-panel-top">INSTITUTIONAL PORTAL <span class="secure-mark">✳</span></div>
+        <div class="login-form-wrap">
+          <div class="mobile-brand brand"><span class="brand-mark">S</span><span>smart<span class="brand-thin">college</span></span></div>
+          <p class="form-kicker">WELCOME BACK</p>
+          <h2>Sign in to your<br>workspace.</h2>
+          <p class="form-intro">Your campus is ready when you are.</p>
+          <form id="login-form">
+            <label for="username">Email or username</label>
+            <div class="input-wrap"><span class="input-icon">◉</span><input id="username" name="username" value="admin" autocomplete="username" required></div>
+            <label for="password">Password</label>
+            <div class="input-wrap"><span class="input-icon">⌑</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="reveal-password" aria-label="Show password">Show</button></div>
+            <div id="login-error" class="form-error" role="alert"></div>
+            <button type="submit" class="button button-primary login-button">Enter your workspace <span>↗</span></button>
+          </form>
+          <p class="login-footnote"><span class="tiny-lock">▣</span> Secure sign-in for authorized campus administrators</p>
+        </div>
+        <div class="login-copyright">© 2026 Smart College <span>•</span> A better day, by design.</div>
+      </section>
+    </main>
+
+    <div id="app-shell" class="app-shell hidden">
+      <aside class="sidebar">
+        <a class="brand sidebar-brand" href="#" data-nav="dashboard"><span class="brand-mark">S</span><span>smart<span class="brand-thin">college</span></span></a>
+        <div class="campus-picker"><div class="campus-avatar">N</div><div><strong>Northstar College</strong><small>MAIN CAMPUS</small></div><span class="picker-chevron">⌄</span></div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-nav="dashboard"><span class="nav-icon">▦</span>Overview</button>
+          <div class="nav-label nav-label-spaced">CAMPUS</div>
+          <button class="nav-item" data-nav="students"><span class="nav-icon">♙</span>Students <span class="nav-count" id="student-count">—</span></button>
+          <button class="nav-item" data-nav="faculty"><span class="nav-icon">♧</span>Faculty</button>
+          <button class="nav-item" data-nav="courses"><span class="nav-icon">▤</span>Courses</button>
+          <div class="nav-label nav-label-spaced">OPERATIONS</div>
+          <button class="nav-item" data-nav="attendance"><span class="nav-icon">◷</span>Attendance</button>
+          <button class="nav-item" data-nav="payments"><span class="nav-icon">◇</span>Fees &amp; billing</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><div class="help-icon">✳</div><strong>Here to help</strong><p>Need a hand with your workspace?</p><a href="mailto:support@example.edu">Visit the help center <span>↗</span></a></div>
+          <button class="profile-button" id="logout-button"><span class="profile-avatar">AD</span><span class="profile-name"><strong>Campus Admin</strong><small>Administrator</small></span><span class="logout-icon">⇥</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions"><div class="date-chip"><span>◷</span><span id="today-date"></span></div><button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><span class="topbar-divider"></span><span class="topbar-avatar">AD</span><span class="topbar-user">Admin</span></div>
+        </header>
+        <section id="page-content" class="page-content" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
