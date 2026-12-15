@@ -246,3 +246,30 @@ $("#logout-button").addEventListener("click", async () => {
 });
 
 api("session").then((session) => session.authenticated ? showApp() : showLogin()).catch(() => showLogin());
+const themeButton = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    if (themeButton) {
+        themeButton.textContent =
+            theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem("smart-college-theme") || "light";
+applyTheme(savedTheme);
+
+// Toggle theme
+if (themeButton) {
+    themeButton.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        applyTheme(newTheme);
+        localStorage.setItem("smart-college-theme", newTheme);
+    });
+}
