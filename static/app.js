@@ -86,8 +86,12 @@ function renderDashboard(data) {
     <div class="finance-strip"><span>Collected fees</span><strong>${formatMoney(paid)}</strong><i></i><span>Outstanding</span><strong>${formatMoney(outstanding)}</strong><button class="panel-link" data-nav="payments">View billing ↗</button></div>`;
 }
 
-function formatMoney(value) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Number(value || 0));
+function formatINR(amount) {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2
+    }).format(Number(amount) || 0);
 }
 
 function studentTable(rows, compact = false) {
